@@ -17,6 +17,19 @@
   function remembered() {
     try { return localStorage.getItem(KEY) === ACCESS_HASH; } catch (e) { return false; }
   }
+  // Surveille la version en ligne : si le code change, les pages déjà ouvertes
+  // sont rechargées et l'écran de déblocage réapparaît, sans action du visiteur.
+  async function checkOnline() {
+    try {
+      var res = await fetch("lock.js?check=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      var m = (await res.text()).match(/var ACCESS_HASH = "([0-9a-f]*)"/);
+      if (m && m[1] !== ACCESS_HASH) location.reload();
+    } catch (e) { /* hors ligne : on réessaiera */ }
+  }
+  setInterval(checkOnline, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkOnline(); });
+
   if (!ACCESS_HASH || remembered()) return;
 
   document.documentElement.classList.add("locked");
