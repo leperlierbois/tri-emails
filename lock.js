@@ -11,7 +11,7 @@
  */
 (function () {
   "use strict";
-  var ACCESS_HASH = ""; // empreinte SHA-256 du code, en minuscules
+  var ACCESS_HASH = "6a8e4f2c6f4f8a6902d0cf32ce331125b7deaa88ce5c16cc691f3cea829c1051"; // empreinte SHA-256 du code, en minuscules
 
   var KEY = "tri-emails-unlock";
   function remembered() {
